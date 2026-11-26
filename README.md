@@ -32,14 +32,6 @@
 
 开源版：`本地`,`阿里OSS`,`又拍USS`,`七牛KODO`,`腾讯COS`,`网易NOS`,`FTP`,`AWS S3协议`
 
-[Core版](https://hellohao.cn)：付费版包含更多功能，[购买Core版本](https://tbed.hellohao.cn)
-
-
-### 更新日志 `20240319`
-
-- 修复部分部署场景部署不成功的问题
-- 提高系统稳定性
-
 
 
 ### 主要功能
@@ -84,80 +76,6 @@
 
 - [x] 图像直链二维码生成
 
-### 快速开始
-
-**Docker-compose部署:**
-
-1. 创建`docker-compose.yml`文件
-
-   > 在服务器的任意目录创建的文件夹中创建`docker-compose.yml`文件，内容如下：
-   >
-   > (修改下方前`端域名`，`后端域名`，`数据库密码`等注释的信息，特别要注意文件格式缩进不可以乱改)
-
-   ```yml
-   version: "3"
-   services:
-     tbed-free:
-       # 具体版本号需要填写目前发行的最新版本
-       image: hellohao/tbed-free:2023xxxx
-       networks:
-         hellohao_network:
-       ports:
-         - "10088:10088"
-         - "10089:10089"
-       volumes:
-         - /HellohaoData/:/HellohaoData/
-       environment:
-         MYSQL_URL: jdbc:mysql://hellohaodb/tbed?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
-         # 数据库用户名（一般使用本镜像数据库无需修改，如果使用外部三方数据库自行修改自己的用户名）
-         MYSQL_USERNAME: root
-         # 自定设置一个MySQL的密码，请保证与下方 POSTGRES_PASSWORD 的变量值一致
-         MYSQL_PASS: tIaNGg@SHa&hIo56
-         # 前端域名(反代10089端口的域名)
-         HELLOHAO_WEB_HOST: http://pic.example.com
-         # 后端域名(反代10088端口的域名)
-         HELLOHAO_SERVER_HOST: http://server.example.com
-     hellohaodb:
-       image: hellohao/mysql-free:1.0
-       networks:
-         hellohao_network:
-       command:
-         - --default-authentication-plugin=mysql_native_password
-         - --character-set-server=utf8mb4
-         - --collation-server=utf8mb4_general_ci
-         - --explicit_defaults_for_timestamp=true
-       ports:
-         - "3307:3306"
-       volumes:
-         - /HellohaoData/mysql:/var/lib/mysql
-       environment:
-         # MySQL的密码
-         MYSQL_ROOT_PASSWORD: tIaNGg@SHa&hIo56
-   networks:
-     hellohao_network:
-   
-   
-   ```
-
-2. 启动 Hellohao 服务
-
-   ```shell
-   docker-compose up -d
-   ```
-
-更多部署教程参考程序[相关文档](http://doc.hellohao.cn)
-
-更强大的功能可[购买Core版](http://tbed.hellohao.cn/pay)程序
-
-
-### 启动项目
-> 访问你的前端域名即可
-
-初始用户名：`admin`
-初始邮箱：`admin`
-初始密码：`admin`
-
-
 ### 系统预览
 
 ![首页](https://upload.cc/i1/2023/05/23/Lsdivj.png)
@@ -171,17 +89,7 @@
 ![站点设置](https://upload.cc/i1/2022/02/11/Hj7pWM.png)
 
 ### 桌面客户端(win/mac)
-> 获取地址：[官网获取](https://www.hellohao.cn/app)
-
-> `开源版`/`Core版` 都可以使用
 > ![桌面客户端软件](https://upload.cc/i1/2022/07/13/5W8Pxh.png)
-
-### 微信小程序
-
-> 仅适用于对接`Core付费版`，开源版暂不可对接使用。
-> 获取地址：[官网获取](https://www.hellohao.cn/pay)
-
-![Hellohao图像托管](https://tbed.hellohao.cn/newassets/img/twechat.png)
 
 ### 运行环境
 
